@@ -14,7 +14,7 @@ A minimal, offline-first reasoning practice app for Android and iOS.
 
 ## Download
 
-- **Android APK:** [Latest release](https://github.com/artclass11/MYIQ/releases/latest)
+- **Android APK:** [Download the latest APK](https://github.com/artclass11/MYIQ/releases/download/latest/MYIQ-android.apk)
 - **iOS:** An iPhone-installable IPA requires Apple Developer signing and provisioning. The GitHub workflow validates/builds the unsigned iOS app; see [iOS build notes](docs/IOS_BUILD.md).
 
 Every push to `main` builds an Android APK and uploads it as a GitHub Actions artifact. To publish a durable download, create and push a version tag such as `v1.0.0`; the workflow attaches `MYIQ-android.apk` to the GitHub Release.
