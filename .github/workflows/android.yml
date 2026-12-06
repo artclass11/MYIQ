@@ -45,26 +45,37 @@ jobs:
         run: flutter test
 
       - name: Build release APK
-        run: flutter build apk --release
+        run: |
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk MYIQ-android.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: MYIQ-android
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: MYIQ-android.apk
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish APK to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publish or refresh Android release
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          APK="build/app/outputs/flutter-apk/app-release.apk"
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" "$APK" --clobber
+          if [ "$GITHUB_REF_TYPE" = "branch" ]; then
+            RELEASE_TAG="latest"
+            RELEASE_TITLE="MYIQ latest Android build"
           else
-            gh release create "$GITHUB_REF_NAME" "$APK" \
-              --title "MYIQ $GITHUB_REF_NAME" \
-              --generate-notes
+            RELEASE_TAG="$GITHUB_REF_NAME"
+            RELEASE_TITLE="MYIQ $GITHUB_REF_NAME"
+          fi
+
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" MYIQ-android.apk --clobber
+          else
+            gh release create "$RELEASE_TAG" MYIQ-android.apk \
+              --target main \
+              --title "$RELEASE_TITLE" \
+              --notes "Android release build for MYIQ. Session scores are practice results, not clinical IQ scores." \
+              --latest
           fi
