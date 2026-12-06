@@ -157,7 +157,7 @@ class DashboardPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final best = records.isEmpty
         ? 0
-        : records.map((record) => record.percentage).reduce(max);
+        : records.map((record) => record.percentage).reduce((a, b) => a > b ? a : b);
     final color = Theme.of(context).colorScheme.primary;
 
     return ListView(
@@ -583,7 +583,7 @@ class ProgressPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final best = records.isEmpty
         ? 0
-        : records.map((record) => record.percentage).reduce(max);
+        : records.map((record) => record.percentage).reduce((a, b) => a > b ? a : b);
     final average = records.isEmpty
         ? 0
         : records.map((record) => record.percentage).reduce((a, b) => a + b) /
@@ -905,7 +905,7 @@ class _QuizScreenState extends State<QuizScreen> {
                       ),
                       const Spacer(),
                       Text(
-                        _index.toString() + 1.toString() + ' / ' +
+                        (_index + 1).toString() + ' / ' +
                             widget.questions.length.toString(),
                         style: const TextStyle(
                           color: Color(0xFF777F91),
