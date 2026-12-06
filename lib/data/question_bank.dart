@@ -55,10 +55,10 @@ const questionBank = <Question>[
   Question(
     id: 'numbers-01',
     category: 'Numbers',
-    prompt: 'A $100 item increases in price by 20%, then decreases by 20%. What is the final price?',
-    options: ['$90', '$94', '$96', '$100'],
+    prompt: 'A \$100 item increases in price by 20%, then decreases by 20%. What is the final price?',
+    options: ['\$90', '\$94', '\$96', '\$100'],
     answerIndex: 2,
-    explanation: 'The increase gives $120. The 20% decrease is taken from $120, so $120 × 0.8 = $96.',
+    explanation: 'The increase gives \$120. The 20% decrease is taken from \$120, so \$120 × 0.8 = \$96.',
   ),
   Question(
     id: 'numbers-02',
@@ -71,10 +71,10 @@ const questionBank = <Question>[
   Question(
     id: 'numbers-03',
     category: 'Numbers',
-    prompt: 'Three notebooks cost $12. At the same price per notebook, how much do five notebooks cost?',
-    options: ['$15', '$18', '$20', '$24'],
+    prompt: 'Three notebooks cost \$12. At the same price per notebook, how much do five notebooks cost?',
+    options: ['\$15', '\$18', '\$20', '\$24'],
     answerIndex: 2,
-    explanation: 'Each notebook costs $4. Five notebooks cost 5 × $4 = $20.',
+    explanation: 'Each notebook costs \$4. Five notebooks cost 5 × \$4 = \$20.',
   ),
   Question(
     id: 'numbers-04',
