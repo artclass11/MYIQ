@@ -1056,7 +1056,8 @@ class _QuizScreenState extends State<QuizScreen> {
         ],
       ),
     );
-    if (shouldExit == true && mounted) {
+    if (!context.mounted) return;
+    if (shouldExit == true) {
       Navigator.of(context).pop();
     }
   }
